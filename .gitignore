@@ -1,0 +1,11 @@
+# Editor and operating-system files
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Optional local test/build output
+node_modules/
+coverage/
+dist/

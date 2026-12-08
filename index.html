@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f5">
+  <meta name="description" content="A simple personal expense tracker that keeps your spending organized on your device.">
+  <title>Spendwise — Personal Expense Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="tracker-core.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Spendwise home">
+        <span class="brand-mark" aria-hidden="true">s</span><span>spendwise</span>
+      </a>
+      <div class="side-label">Workspace</div>
+      <a class="nav-link active" href="#dashboard"><span class="nav-icon" aria-hidden="true">▦</span>Overview</a>
+      <a class="nav-link" href="#history"><span class="nav-icon" aria-hidden="true">↗</span>Transactions</a>
+      <div class="sidebar-note">
+        <span class="note-icon" aria-hidden="true">✦</span>
+        <p>Small steps today make a big difference tomorrow.</p>
+        <span class="note-caption">YOUR MONEY, IN FOCUS</span>
+      </div>
+      <div class="sidebar-footer"><span class="avatar">Y</span><span><strong>Your wallet</strong><small>Personal account</small></span><span class="more">···</span></div>
+    </aside>
+
+    <main id="top" class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">s</span><span>spendwise</span></div>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+        <div class="topbar-right"><span class="today-label" id="today-label"></span><span class="top-avatar">Y</span></div>
+      </header>
+
+      <section id="dashboard" class="page-heading">
+        <div><p class="eyebrow">YOUR FINANCES AT A GLANCE</p><h1>Good to see you<span class="wave">✦</span></h1><p class="subheading">Here’s what’s happening with your money.</p></div>
+        <button class="button button-primary" id="add-expense-top" type="button"><span aria-hidden="true">＋</span> Add expense</button>
+      </section>
+
+      <section class="stats-grid" aria-label="Expense summary">
+        <article class="stat-card total-card"><div class="stat-top"><span class="stat-label">Total expenses</span><span class="stat-icon purple" aria-hidden="true">↗</span></div><div class="stat-value" id="total-expenses">$0.00</div><div class="stat-foot"><span class="dot purple-dot"></span>Across all time</div></article>
+        <article class="stat-card month-card"><div class="stat-top"><span class="stat-label">This month</span><span class="stat-icon green" aria-hidden="true">◷</span></div><div class="stat-value" id="month-expenses">$0.00</div><div class="stat-foot"><span class="dot green-dot"></span><span id="month-name"></span></div></article>
+        <article class="stat-card count-card"><div class="stat-top"><span class="stat-label">Transactions</span><span class="stat-icon orange" aria-hidden="true">▤</span></div><div class="stat-value" id="transaction-count">0</div><div class="stat-foot"><span class="dot orange-dot"></span>Recorded expenses</div></article>
+      </section>
+
+      <section class="insights-grid" aria-label="Spending insights">
+        <article class="panel category-panel"><div class="panel-heading"><div><h2>Spending by category</h2><p>A breakdown of where your money goes</p></div><span class="period-pill">All time</span></div><div id="category-breakdown" class="category-breakdown"></div></article>
+        <article class="panel tip-panel"><div class="tip-decoration" aria-hidden="true">✳</div><div class="tip-label">A LITTLE REMINDER</div><h2>Every dollar has a purpose.</h2><p>Keeping track is the first step toward feeling more in control of your finances.</p><a href="#history">Review your activity <span aria-hidden="true">→</span></a></article>
+      </section>
+
+      <section id="history" class="panel history-panel">
+        <div class="history-header"><div><h2>Recent transactions</h2><p>Your latest expenses, all in one place</p></div><button class="button button-secondary" id="add-expense-history" type="button"><span aria-hidden="true">＋</span> Add expense</button></div>
+        <div class="table-toolbar"><label class="filter-label" for="category-filter">Category</label><select id="category-filter" aria-label="Filter expenses by category"><option value="all">All categories</option></select><button class="sort-button" id="sort-date" type="button" aria-label="Sort by date, newest first">Date <span id="sort-indicator" aria-hidden="true">↓</span></button><span class="result-count" id="result-count"></span></div>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Description</th><th scope="col">Category</th><th scope="col">Date</th><th scope="col" class="amount-heading">Amount</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="expense-rows"></tbody></table></div>
+        <div id="empty-state" class="empty-state"><span class="empty-icon" aria-hidden="true">◌</span><h3>No expenses yet</h3><p>Add your first expense and it’ll show up here.</p><button class="button button-primary" id="empty-add" type="button">＋ Add your first expense</button></div>
+      </section>
+      <footer class="page-footer"><span>Spendwise</span><span>Your data stays on this device <span aria-hidden="true">·</span> Saved locally</span></footer>
+    </main>
+  </div>
+
+  <dialog id="expense-dialog" aria-labelledby="dialog-title">
+    <form id="expense-form" novalidate>
+      <div class="dialog-heading"><div><p class="eyebrow">TRANSACTION DETAILS</p><h2 id="dialog-title">Add expense</h2></div><button type="button" class="icon-button" id="close-dialog" aria-label="Close dialog">×</button></div>
+      <input type="hidden" id="expense-id">
+      <label for="amount">Amount</label><div class="amount-input"><span aria-hidden="true">$</span><input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required inputmode="decimal"></div><span class="field-error" id="amount-error"></span>
+      <label for="description">Description</label><input id="description" name="description" type="text" maxlength="80" placeholder="e.g. Weekly groceries" required><span class="field-error" id="description-error"></span>
+      <div class="form-row"><div><label for="category">Category</label><select id="category" name="category" required></select><span class="field-error" id="category-error"></span></div><div><label for="date">Date</label><input id="date" name="date" type="date" required><span class="field-error" id="date-error"></span></div></div>
+      <div class="dialog-actions"><button type="button" class="button button-secondary" id="cancel-dialog">Cancel</button><button type="submit" class="button button-primary" id="save-expense">Save expense</button></div>
+    </form>
+  </dialog>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
